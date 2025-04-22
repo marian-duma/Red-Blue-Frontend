@@ -2,7 +2,7 @@ function handleNewGame(playerName)
 {
   const apiUrl = 'http://localhost:3000';
   
-  //Sent the player name to the server
+  //Send the player name to the server
   fetch(apiUrl, {
     method: 'POST',
     headers: {
@@ -18,9 +18,8 @@ function handleNewGame(playerName)
       return response.json();
     })
     
-    //Redirect to Create game page.
     .then(data => {
-      window.location.href = `${data.redirectTo}?code=${data.gameCode}`;
+      window.location.href = `CreateGame?code=${data.game_code}`;
     })
     .catch(error => {
       console.error('Error creating game:', error);
