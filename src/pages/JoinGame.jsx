@@ -1,57 +1,49 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation, Link } from "react-router-dom";
-import styles from './JoinGame.module.css'
-import LeftIndicator from '../assets/left-indicator.svg';
-import RightIndicator from '../assets/right-indicator.svg';
-import handleJoinGame from '../utils/handleJoinGame';
-import getGames from '../utils/getGames';
-import updateTable from '../utils/updateTable';
+import React, { useState, useEffect } from "react";
+import {
+  useLocation,
+  useNavigate,
+  Link,
+  useSearchParams,
+} from "react-router-dom";
+import styles from "./JoinGame.module.css";
+import LeftIndicator from "../assets/left-indicator.svg";
+import RightIndicator from "../assets/right-indicator.svg";
+import handleJoinGame from "../utils/handleJoinGame";
+import updateTable from "../utils/updateTable";
 
 function JoinGame() {
+  const navigate = useNavigate();
+
+  const location = useLocation();
+  const stateName = location.state?.name;
+
   const [gameList, setGameList] = useState([]);
-  const [pageNumber, setPageNumber] = useState(0);
+  const [gameCode, setGameCode] = useState("");
+  const [playerName, setPlayerName] = useState(stateName);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageParam = parseInt(searchParams.get("page")) || 1;
 
   useEffect(() => {
     async function fetchData() {
-      setGameList(await getGames());
+      const list = await updateTable(pageParam);
+      setGameList(list);
     }
     fetchData();
-  }, []);
-
-  useEffect(() => {
-    async function fetchUpdatedGames() {
-      const updatedGames = await updateTable(pageNumber);
-      if (updatedGames) {
-        setGameList(updatedGames);
-      }
-    }
-    fetchUpdatedGames();
-  }, [pageNumber]);
-
-  const location = useLocation();
-  const [gameCode, setGameCode] = useState('');
-  const [playerName, setPlayerName] = useState('');
-
-  useEffect(() => {
-    const searchParams = new URLSearchParams(location.search);
-    const nameFromUrl = searchParams.get('name');
-    if (nameFromUrl) {
-      setPlayerName(nameFromUrl);
-    }
-  }, [location]);
+  }, [pageParam]);
 
   const handleNextPage = () => {
-    setPageNumber((prevPage) => prevPage + 1);
+    setSearchParams({ page: pageParam + 1 });
   };
 
   const handlePreviousPage = () => {
-    setPageNumber((prevPage) => Math.max(0, prevPage - 1)); // Ensure page number doesn't go below 0
+    setSearchParams({ page: Math.max(0, pageParam - 1) });
   };
 
   return (
     <div id={styles.main}>
       <div id={styles.menu}>
         <h1>Join Game</h1>
+        <h2>Hello {playerName || "Error"}</h2>{" "}
         <h3>Enter the game code below:</h3>
         <input
           type="text"
@@ -60,7 +52,14 @@ function JoinGame() {
           onChange={(event) => setGameCode(event.target.value)}
         />
         <Link to="/Game">
-          <button onClick={() => handleJoinGame(playerName, gameCode)}>Start game</button>
+          <button
+            onClick={() => {
+              console.log(playerName, gameCode);
+              handleJoinGame(playerName, gameCode, navigate);
+            }}
+          >
+            Start game
+          </button>
         </Link>
       </div>
       <div id={styles.games}>
@@ -82,23 +81,23 @@ function JoinGame() {
                 <td>{game.game_code}</td>
                 <td>{game.game_status}</td>
                 <td>{game.round + 1}</td>
-                <td>{game.player1 || '-'}</td>
-                <td>{game.score1 || '0'}</td>
-                <td>{game.player2 || '-'}</td>
-                <td>{game.score2 || '0'}</td>
+                <td>{game.player1 || "-"}</td>
+                <td>{game.score1 || "0"}</td>
+                <td>{game.player2 || "-"}</td>
+                <td>{game.score2 || "0"}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <div id={styles.controls}>
           <button
-            style={{ border: '1px solid #242424' }}
+            style={{ border: "1px solid #242424" }}
             onClick={handlePreviousPage}
           >
             <img src={LeftIndicator} alt="Previous Page" />
           </button>
           <button
-            style={{ border: '1px solid #242424' }}
+            style={{ border: "1px solid #242424" }}
             onClick={handleNextPage}
           >
             <img src={RightIndicator} alt="Next Page" />
