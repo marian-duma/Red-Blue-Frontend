@@ -1,9 +1,13 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import handleNewGame from "../utils/handleNewGame";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import styles from "./HomePage.module.css";
+import { connectWebSocket } from "../utils/sockets";
 
 function HomePage() {
+  useEffect(() => {
+    connectWebSocket();
+  }, []);
+
   const [playerName, setPlayerName] = useState("");
 
   const handleChange = (event) => {

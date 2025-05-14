@@ -1,10 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  useLocation,
-  useNavigate,
-  Link,
-  useSearchParams,
-} from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import styles from "./JoinGame.module.css";
 import LeftIndicator from "../assets/left-indicator.svg";
 import RightIndicator from "../assets/right-indicator.svg";
@@ -15,35 +10,37 @@ function JoinGame() {
   const navigate = useNavigate();
 
   const location = useLocation();
-  const stateName = location.state?.name;
+  const playerName = location.state?.name;
 
   const [gameList, setGameList] = useState([]);
   const [gameCode, setGameCode] = useState("");
-  const [playerName, setPlayerName] = useState(stateName);
-  const [searchParams, setSearchParams] = useSearchParams();
-  const pageParam = parseInt(searchParams.get("page")) || 1;
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     async function fetchData() {
-      const list = await updateTable(pageParam);
+      const list = await updateTable(page);
       setGameList(list);
     }
     fetchData();
-  }, [pageParam]);
+  }, [page]);
 
   const handleNextPage = () => {
-    setSearchParams({ page: pageParam + 1 });
+    const newPage = page + 1;
+    setPage(newPage);
+    navigate("?page=" + newPage, { state: { name: playerName } });
   };
 
   const handlePreviousPage = () => {
-    setSearchParams({ page: Math.max(0, pageParam - 1) });
+    const newPage = page - 1 > 0 ? page - 1 : 1;
+    setPage(newPage);
+    navigate("?page=" + newPage, { state: { name: playerName } });
   };
 
   return (
     <div id={styles.main}>
       <div id={styles.menu}>
         <h1>Join Game</h1>
-        <h2>Hello {playerName || "Error"}</h2>{" "}
+        <h2>Hello {playerName || "Error"}</h2>
         <h3>Enter the game code below:</h3>
         <input
           type="text"
@@ -51,16 +48,14 @@ function JoinGame() {
           value={gameCode}
           onChange={(event) => setGameCode(event.target.value)}
         />
-        <Link to="/Game">
-          <button
-            onClick={() => {
-              console.log(playerName, gameCode);
-              handleJoinGame(playerName, gameCode, navigate);
-            }}
-          >
-            Start game
-          </button>
-        </Link>
+        <button
+          onClick={async () => {
+            console.log(playerName, gameCode);
+            await handleJoinGame(playerName, gameCode, navigate);
+          }}
+        >
+          Start game
+        </button>
       </div>
       <div id={styles.games}>
         <table>
@@ -82,9 +77,9 @@ function JoinGame() {
                 <td>{game.game_status}</td>
                 <td>{game.round + 1}</td>
                 <td>{game.player1 || "-"}</td>
-                <td>{game.score1 || "0"}</td>
+                <td>{game.player1_final_score || "0"}</td>
                 <td>{game.player2 || "-"}</td>
-                <td>{game.score2 || "0"}</td>
+                <td>{game.player2_final_score || "0"}</td>
               </tr>
             ))}
           </tbody>
