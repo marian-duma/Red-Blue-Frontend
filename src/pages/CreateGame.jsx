@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import styles from "./CreateGame.module.css";
 import handleNewGame from "../utils/handleNewGame";
 import { getSocket } from "../utils/sockets";
-
+import loading from "../assets/loading.svg";
 function CreateGame() {
   const location = useLocation();
   const playerName = location.state?.name;
@@ -43,12 +42,22 @@ function CreateGame() {
   }, []);
 
   return (
-    <div id={styles.main}>
-      <h1>Create a new game</h1>
-      <h2>Hello {playerName}</h2>
-      {gameCode && <h2>Your game code is: {gameCode}</h2>}
+    <div
+      className="flex flex-col items-center justify-center h-screen w-auto gap-[10px]
+    bg-cover bg-[position:center_-120px] bg-[url('src/assets/background.jpg')]"
+    >
+      <h1 className="text-3xl">
+        Hello{" "}
+        <span className="text-blue-600 font-bold neon-cyan">{playerName}</span>
+      </h1>
+      {gameCode && (
+        <h2>
+          Your game code is: <span className="text-pink-400">{gameCode}</span>
+        </h2>
+      )}
       {!gameCode && <h2>Loading Game Code...</h2>}
       <h2>Waiting for player2</h2>
+      <img className="w-[75px] h-[50px]" src={loading} />
     </div>
   );
 }

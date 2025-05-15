@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useLocation, useNavigate, Link } from "react-router-dom";
-import styles from "./JoinGame.module.css";
+import { useLocation, useNavigate } from "react-router-dom";
 import LeftIndicator from "../assets/left-indicator.svg";
 import RightIndicator from "../assets/right-indicator.svg";
 import handleJoinGame from "../utils/handleJoinGame";
@@ -37,28 +36,30 @@ function JoinGame() {
   };
 
   return (
-    <div id={styles.main}>
-      <div id={styles.menu}>
-        <h1>Join Game</h1>
+    <div
+      className="flex justify-center items-center h-screen w-auto gap-[25%]
+    bg-cover bg-center bg-[url('src/assets/background.jpg')]"
+    >
+      <div className="flex flex-col items-center justify-center gap-[10px]">
         <h2>Hello {playerName || "Error"}</h2>
-        <h3>Enter the game code below:</h3>
+        <h3>Enter a game code below:</h3>
         <input
           type="text"
-          id="joinGameId"
+          className="border-2 border-purple-500 rounded text-center text-pink-400"
           value={gameCode}
           onChange={(event) => setGameCode(event.target.value)}
         />
         <button
+          className="hover:text-pink-400"
           onClick={async () => {
-            console.log(playerName, gameCode);
             await handleJoinGame(playerName, gameCode, navigate);
           }}
         >
           Start game
         </button>
       </div>
-      <div id={styles.games}>
-        <table>
+      <div className="flex flex-col">
+        <table className="border border-transparent border-separate border-spacing-[10px] text-[#FF0000]">
           <thead>
             <tr>
               <th>Code</th>
@@ -84,18 +85,26 @@ function JoinGame() {
             ))}
           </tbody>
         </table>
-        <div id={styles.controls}>
+        <div className="flex justify-center gap-[10px]">
           <button
-            style={{ border: "1px solid #242424" }}
+            className="border-0 opacity-50 hover:opacity-100"
             onClick={handlePreviousPage}
           >
-            <img src={LeftIndicator} alt="Previous Page" />
+            <img
+              src={LeftIndicator}
+              alt="Previous Page"
+              className="w-[50px] h-[50px]"
+            />
           </button>
           <button
-            style={{ border: "1px solid #242424" }}
+            className="border-0 opacity-50 hover:opacity-100"
             onClick={handleNextPage}
           >
-            <img src={RightIndicator} alt="Next Page" />
+            <img
+              src={RightIndicator}
+              alt="Next Page"
+              className="w-[50px] h-[50px]"
+            />
           </button>
         </div>
       </div>

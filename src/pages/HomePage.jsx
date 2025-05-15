@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import styles from "./HomePage.module.css";
 import { connectWebSocket } from "../utils/sockets";
-
 function HomePage() {
   useEffect(() => {
     connectWebSocket();
@@ -15,27 +13,36 @@ function HomePage() {
   };
 
   return (
-    <div id={styles.main}>
-      <h1 id="title">
-        The <span style={{ color: "red" }}>Red</span>-
-        <span style={{ color: "blue" }}>Blue</span> Game
+    <div
+      className="flex justify-center items-center flex-col h-screen gap-10
+     bg-cover bg-center bg-[url('src/assets/background.jpg')]"
+    >
+      <h1 className="title text-[3.2em] leading-[1.1]">
+        The <span className="text-red-600 font-bold neon-magenta">Red</span>-
+        <span className="text-blue-600 font-bold neon-cyan">Blue</span> Game
       </h1>
-      <div id={styles.menu}>
-        <div id="nameInput">
-          <p>Enter your name:</p>
+      <div className="flex flex-col gap-5">
+        <div className="flex justify-center flex-col gap-5">
+          <p className="text-center">Enter your name:</p>
           <input
             type="text"
-            id="playerName"
+            className="border-2 border-purple-500 rounded text-center text-pink-400"
             value={playerName}
             onChange={handleChange}
           />
         </div>
-        <Link to="/CreateGame" state={{ name: playerName }}>
-          <button>Start new game</button>
-        </Link>
-        <Link to="/JoinGame?page=1" state={{ name: playerName }}>
-          <button>Join a game</button>
-        </Link>
+        <div className="flex gap-3">
+          <Link to="/CreateGame" state={{ name: playerName }}>
+            <button className="bg-transparent text-white px-4 py-2 rounded text-center hover:text-pink-400">
+              Start new game
+            </button>
+          </Link>
+          <Link to="/JoinGame?page=1" state={{ name: playerName }}>
+            <button className="text-white font-bold text-center hover:text-pink-400">
+              Join a game
+            </button>
+          </Link>
+        </div>
       </div>
     </div>
   );

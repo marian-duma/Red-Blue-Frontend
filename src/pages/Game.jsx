@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
-import styles from "./Game.module.css";
 import {
   sendRed,
   sendBlue,
@@ -91,12 +90,12 @@ function Game() {
     };
   }, [round]);
   return (
-    <div id={styles.main}>
-      <div id={styles.menu}>
-        <h1>Game page</h1>
-        <h2>
-          Hello {playerName}. This is round {round > 10 ? 10 : round}
-        </h2>
+    <div
+      className="flex justify-center items-center h-screen w-auto gap-[10%]
+     bg-cover bg-center bg-[url('src/assets/background.jpg')]"
+    >
+      <div className="flex flex-col items-center justify-center gap-[10px]">
+        <h2>This is round {round > 10 ? 10 : round}</h2>
         <h3>
           {playerName == player1 ? player1 : player2} previous choice:{" "}
           {myPrevChoice}
@@ -105,25 +104,27 @@ function Game() {
           {playerName == player2 ? player1 : player2} previous choice:{" "}
           {otherPrevChoice}
         </h3>
-        <div id={styles.btn}>
+        <div className="flex gap-2 mb-2">
           <button
+            className="bg-transparent text-white px-4 py-2 rounded text-center font-bold neon-magenta hover:text-pink-400 
+            disabled:text-black"
             onClick={() => {
               sendRed(playerName, gameCode, getSocket());
               setChoiceMade(!choiceMade);
               setMyPrevChoice("red");
             }}
-            style={{ backgroundColor: "red" }}
             disabled={choiceMade}
           >
             Red
           </button>
           <button
+            className="bg-transparent text-white px-4 py-2 rounded text-center 
+            font-bold neon-cyan hover:text-cyan-400 disabled:text-black"
             onClick={() => {
               sendBlue(playerName, gameCode, getSocket());
               setChoiceMade(!choiceMade);
               setMyPrevChoice("blue");
             }}
-            style={{ backgroundColor: "blue" }}
             disabled={choiceMade}
           >
             Blue
@@ -131,12 +132,16 @@ function Game() {
         </div>
         {isVisible && (
           <Link to={"/"}>
-            <button>Back to home</button>
+            <button className="text-pink-400 neon-magenta">Back to home</button>
           </Link>
         )}
       </div>
+      {/* TBA. Will show different messages received from the backend */}
+      {/* <div className="w-[25%] h-[50%] flex flex-col mt-[-15%]">
+        <div/div>
+      </div> */}
       <div>
-        <table>
+        <table className="border border-transparent border-separate border-spacing-[10px] text-[#DF73FF]">
           <thead>
             <tr>
               <th>Round</th>

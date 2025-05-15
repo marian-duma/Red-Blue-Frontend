@@ -1,16 +1,33 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: Orbitron, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: 500;
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
   background-color: #242424;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.neon-cyan {
+  text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #0ff;
+}
+.neon-cyan:hover {
+  text-shadow: 0 0 15px #0ff, 0 0 30px #0ff, 0 0 60px #0ff, 0 0 120px #0ff,
+    0 0 240px #0ff;
+  cursor: default;
+}
+.neon-magenta {
+  text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff,
+    0 0 40px #ff00ff;
+}
+.neon-magenta:hover {
+  text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff, 0 0 60px #ff00ff,
+    0 0 120px #ff00ff, 0 0 240px #ff00ff;
+  cursor: default;
 }
 
 a {
@@ -27,10 +44,19 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
-
+/*
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
+}
+*/
+td,
+th {
+  border: 1px solid transparent;
+  padding: 10px;
+  font-size: 12px;
+  text-align: center;
+  font-weight: bold;
 }
 
 button {
@@ -40,13 +66,15 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  /*background-color: #1a1a1a;*/
   cursor: pointer;
   transition: border-color 0.25s;
 }
+/*
 button:hover {
   border-color: #646cff;
 }
+  */
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
