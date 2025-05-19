@@ -33,9 +33,8 @@ function Game() {
     const socket = getSocket();
     if (round >= 11) {
       setChoiceMade(true);
-      endGame();
+      endGame(playerName, gameCode, getSocket());
       getReq();
-      socket.close();
       setIsVisible(true);
       return;
     }
@@ -66,10 +65,8 @@ function Game() {
       }
     }
     if (round <= 11) getReq();
-    console.log(round);
     socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
-      console.log(data);
       if (data.action === "nextRound" && round < 11) {
         navigate(`/Game?gameCode=${data.game_code}&round=${data.round}`, {
           state: { name: playerName },

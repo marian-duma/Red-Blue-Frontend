@@ -11,10 +11,6 @@ function CreateGame() {
   const [gameCode, setGameCode] = useState("");
   useEffect(() => {
     let game_code;
-    //Used only for url navigation.
-    //For some reason, the navigate would run before the code was generated.
-    //So I found this to be the simplest solution
-    //*Lost around 4 hours trying to find the most 'optimized' solution.*
     async function createNewGame(name) {
       if (!name) return;
       const code = await handleNewGame(name);
@@ -33,7 +29,6 @@ function CreateGame() {
       const serverMessage = JSON.parse(event.data);
       console.log("Received message from server:", serverMessage);
       if (serverMessage.action == "startGame") {
-        console.log("Navigating to Game...");
         navigate(`/Game?gameCode=${game_code}&round=1`, {
           state: { name: playerName },
         });
